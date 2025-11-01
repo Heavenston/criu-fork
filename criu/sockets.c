@@ -625,7 +625,96 @@ int do_dump_opt(int sk, int level, int name, void *val, int len)
 	socklen_t aux = len;
 
 	if (getsockopt(sk, level, name, val, &aux) < 0) {
-		pr_perror("Can't get %d:%d opt", level, name);
+		const char *label = NULL;
+		if (name == SO_ACCEPTCONN)
+			label = "SO_ACCEPTCONN";
+		if (name == SO_ATTACH_BPF)
+			label = "SO_ATTACH_BPF";
+		if (name == SO_ATTACH_FILTER)
+			label = "SO_ATTACH_FILTER";
+		if (name == SO_ATTACH_REUSEPORT_CBPF)
+			label = "SO_ATTACH_REUSEPORT_CBPF";
+		if (name == SO_ATTACH_REUSEPORT_EBPF)
+			label = "SO_ATTACH_REUSEPORT_EBPF";
+		if (name == SO_BINDTODEVICE)
+			label = "SO_BINDTODEVICE";
+		if (name == SO_BROADCAST)
+			label = "SO_BROADCAST";
+		if (name == SO_BSDCOMPAT)
+			label = "SO_BSDCOMPAT";
+		if (name == SO_BUSY_POLL)
+			label = "SO_BUSY_POLL";
+		if (name == SO_DEBUG)
+			label = "SO_DEBUG";
+		if (name == SO_DETACH_BPF)
+			label = "SO_DETACH_BPF";
+		if (name == SO_DETACH_FILTER)
+			label = "SO_DETACH_FILTER";
+		if (name == SO_DOMAIN)
+			label = "SO_DOMAIN";
+		if (name == SO_DONTROUTE)
+			label = "SO_DONTROUTE";
+		if (name == SO_ERROR)
+			label = "SO_ERROR";
+		if (name == SO_INCOMING_CPU)
+			label = "SO_INCOMING_CPU";
+		if (name == SO_INCOMING_NAPI_ID)
+			label = "SO_INCOMING_NAPI_ID";
+		if (name == SO_KEEPALIVE)
+			label = "SO_KEEPALIVE";
+		if (name == SO_LINGER)
+			label = "SO_LINGER";
+		if (name == SO_LOCK_FILTER)
+			label = "SO_LOCK_FILTER";
+		if (name == SO_MARK)
+			label = "SO_MARK";
+		if (name == SO_OOBINLINE)
+			label = "SO_OOBINLINE";
+		if (name == SO_PASSCRED)
+			label = "SO_PASSCRED";
+		if (name == SO_PASSSEC)
+			label = "SO_PASSSEC";
+		if (name == SO_PEEK_OFF)
+			label = "SO_PEEK_OFF";
+		if (name == SO_PEERCRED)
+			label = "SO_PEERCRED";
+		if (name == SO_PEERSEC)
+			label = "SO_PEERSEC";
+		if (name == SO_PRIORITY)
+			label = "SO_PRIORITY";
+		if (name == SO_PROTOCOL)
+			label = "SO_PROTOCOL";
+		if (name == SO_RCVBUF)
+			label = "SO_RCVBUF";
+		if (name == SO_RCVBUFFORCE)
+			label = "SO_RCVBUFFORCE";
+		if (name == SO_RCVLOWAT)
+			label = "SO_RCVLOWAT";
+		if (name == SO_RCVTIMEO)
+			label = "SO_RCVTIMEO";
+		if (name == SO_REUSEADDR)
+			label = "SO_REUSEADDR";
+		if (name == SO_REUSEPORT)
+			label = "SO_REUSEPORT";
+		if (name == SO_RXQ_OVFL)
+			label = "SO_RXQ_OVFL";
+		if (name == SO_SELECT_ERR_QUEUE)
+			label = "SO_SELECT_ERR_QUEUE";
+		if (name == SO_SNDBUF)
+			label = "SO_SNDBUF";
+		if (name == SO_SNDBUFFORCE)
+			label = "SO_SNDBUFFORCE";
+		if (name == SO_SNDLOWAT)
+			label = "SO_SNDLOWAT";
+		if (name == SO_SNDTIMEO)
+			label = "SO_SNDTIMEO";
+		if (name == SO_TIMESTAMP)
+			label = "SO_TIMESTAMP";
+		if (name == SO_TIMESTAMPNS)
+			label = "SO_TIMESTAMPNS";
+		if (name == SO_TYPE)
+			label = "SO_TYPE";
+		pr_perror("Can't get %d:%d (%s) opt", level, name, label);
 		return -1;
 	}
 
